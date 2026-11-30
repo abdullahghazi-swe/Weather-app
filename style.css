@@ -1,3 +1,28 @@
+:root {
+    --bg-start: #181e4b;
+    --bg-end: #0b0f1e;
+    --bg-gradient: linear-gradient(to right, var(--bg-start), var(--bg-end));
+    --bg-secondary: #161c38;
+    --bg-info: #0d1741;
+    --bg-trans: rgb(146, 172, 219, 0.2);
+    --bg-selected: #1c2746;
+    
+    --bordor-primary: rgba(60, 72, 138, 0.65);
+    --bordor-secondary: #2a3157;
+    --bordor-selected: #355888;
+
+    --text-base: #fff;
+    --text-head: #797ea5;
+    --text-primary: #96a8cc;
+    --text-secondary: #516999;
+    --text-main: #5f6e9b;
+    --text-selected: #7eb3fc;
+    
+    --highlight-primary: #e0b048;
+    --highlight-secondary: #644d1b;
+    --highlight-bg: rgb(29, 25, 25, 0.7);
+}
+
 * {
     padding: 0;
     margin: 0;
@@ -16,8 +41,8 @@ body::-webkit-scrollbar {
 }
 
 body {
-    background: linear-gradient(to right, #181e4b, #0b0f1e);
-    color: white;
+    background: var(--bg-gradient);
+    color: var(--text-base);
     width: 100%;
     font-family: 'Outfit', sans-serif;
     font-size: 24px;
@@ -40,7 +65,7 @@ header {
 header .setting-btn {
     background: transparent;
     border-radius: 12px;
-    border: 1px solid #263358;
+    border: 1px solid var(--bordor-primary);
     padding: 6px;
     font-size: 16px;
     cursor: pointer;
@@ -55,7 +80,7 @@ main {
 }
 
 .logo {
-    color: #a2aceb;
+    color: var(--text-head);
     font-size: 22px;
     letter-spacing: 0.5px;
     cursor: pointer;
@@ -73,7 +98,7 @@ main {
     letter-spacing: 1.5px;
     text-transform: uppercase;
     font-size: clamp(13px, 3vw, 15px);
-    color: #8388af;
+    color: var(--text-head);
     font-weight: 500;
     width: fit-content;
     text-wrap: nowrap;
@@ -93,7 +118,7 @@ main {
 }
 
 .country {
-    color: #8388af;
+    color: var(--text-head);
     font-size: 17px;
 }
 
@@ -117,8 +142,8 @@ main {
     padding: clamp(4px, 2vw, 8px) clamp(6px, 3vw, 16px);
     background: transparent;
     outline: none;
-    border: 1px solid snow;
-    color: white;
+    border: 1px solid var(--text-base);
+    color: var(--text-base);
     width: 38px;
     border-radius: 200px;
     display: none;
@@ -131,7 +156,7 @@ main {
 }
 
 .btn {
-    border: 1px solid rgba(60, 72, 138, 0.65);
+    border: 1px solid var(--bordor-primary);
     background: transparent;
     font-size: clamp(15px, 2vw, 18px);
     padding: clamp(4px, 1vw, 6px);
@@ -141,8 +166,8 @@ main {
 }
 
 .search-results {
-    background-color: rgb(146, 172, 219, 0.2);
-    color: rgb(250, 250, 250);
+    background-color: var(--bg-trans);
+    color: var(--text-base);
     backdrop-filter: blur(12px);
     display: none;
     width: 100%;
@@ -166,13 +191,13 @@ main {
 
 .city-result {
     width: 100%;
-    border-bottom: 1px solid black;
+    border-bottom: 1px solid var(--bg-secondary);
     padding: 8px;
     cursor: pointer;
 }
 
 .city-result.current {
-    background-color: #1e2558;
+    background-color: var(--bg-secondary);
 }
 
 .city-result .city-name {
@@ -181,28 +206,28 @@ main {
 }
 
 .city-result .area-details {
-    color: #889bc2;
+    color: var(--text-head);
     font-size: 18px;
 }
 
 .offline {
-    background-color: rgb(29, 25, 25, 0.7);
-    border: 1px solid #e0b048;
+    background-color: var(--bg-highlight);
+    border: 1px solid var(--highlight-primary);
     margin-top: 12px;
     width: 100%;
     padding: 12px 24px;
     font-size: clamp(15px, 2vw, 20px);
     border-radius: 12px;
-    color: #e0b048;
+    color: var(--highlight-primary);
     display: flex;
     justify-content: space-between;
 }
 
 .retry {
     display: none;
-    color: #e0b048;
+    color: var(--highlight-primary);
     border: none;
-    background: #644d1b;
+    background: var(--highlight-secondary);
     padding: 2px 8px;
     border-radius: 8px;
     align-items: center;
@@ -225,8 +250,8 @@ main {
 
 .changeBtn {
     background: transparent;
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.651);
+    color: var(--text-base);
+    border: 1px solid var(--text-base);
     border-radius: 20px;
     font-size: 13px;
     padding: 2px 4px;
@@ -235,8 +260,8 @@ main {
 }
 
 .changeBtn:hover {
-    background-color: white;
-    color: rgb(22, 49, 88);
+    background-color: var(--text-base);
+    color: var(--bg-info);
 }
 
 .city-controls {
@@ -245,12 +270,12 @@ main {
     gap: 18px;
     font-size: 16px;
     font-weight: 300;
-    color: #425588;
+    color: var(--text-main);
 }
 
 .default-location {
     padding: 3px 10px;
-    border: 1px solid #2e3c63;
+    border: 1px solid var(--bordor-primary);
     border-radius: 10px;
     line-height: 24px;
     cursor: pointer;
@@ -258,14 +283,14 @@ main {
 }
 
 .default-location.selected {
-    background-color: #222125;
-    border-color: #ffd166;
-    color: #ffd166;
+    background-color: var(--highlight-bg);
+    border-color: var(--highlight-primary);
+    color: var(--highlight-primary);
 }
 
 .addToFav {
     padding: 3px 10px;
-    border: 1px solid #2e3c63;
+    border: 1px solid var(--bordor-primary);
     border-radius: 10px;
     line-height: 24px;
     cursor: pointer;
@@ -273,9 +298,9 @@ main {
 }
 
 .addToFav.selected {
-    background-color: #1c2746;
-    border-color: #94a7db;
-    color: #94a7db;
+    background-color: var(--bg-selected);
+    border-color: var(--bordor-selected);
+    color: var(--text-selected);
 }
 
 .weather {
@@ -283,7 +308,7 @@ main {
     flex-direction: column;
     gap: 16px;
     width: 100%;
-    border: 1px solid rgba(60, 72, 138, 0.65);
+    border: 1px solid var(--bordor-primary);
     padding: clamp(18px, 4vw, 28px) clamp(8px, 4vw, 36px);
     border-radius: 28px;
 }
@@ -294,15 +319,15 @@ main {
 }
 
 .insight {
-    background-color: #1c2746;
+    background-color: var(--bg-selected);
     border-radius: 16px;
-    border: 1px solid #355888;
+    border: 1px solid var(--bordor-selected);
     padding: clamp(8px, 1vw, 14px) clamp(10px, 1vw, 16px);
     display: flex;
 }
 
 .insight-bar {
-    background: #6394da;
+    background: var(--text-selected);
     width: 5px;
     border-radius: 4px;
 }
@@ -317,7 +342,7 @@ main {
 .insightBox > h4 {
     font-size: clamp(12px, 1vw, 14px);
     font-weight: 300;
-    color: #7eb3fc;
+    color: var(--text-selected);
     text-transform: uppercase;
     letter-spacing: 1px;
 }
@@ -326,7 +351,7 @@ main {
     font-size: clamp(11px, 1vw, 14px);
     text-wrap: wrap;
     letter-spacing: 0.25px;
-    color: #d1e0f7;
+    color: var(--text-base);
 }
 
 .temperature {
@@ -345,19 +370,19 @@ main {
 .temp-unit {
     padding-top: 18px;
     font-size: clamp(24px, 4vw ,38px);
-    color: #5a72a3;
+    color: var(--text-primary);
 }
 
 .apparant-temp {
     font-size: 14px;
     letter-spacing: 1px;
-    color: #5a72a3;
+    color: var(--text-main);
     text-transform: uppercase;
     padding: 8px 0;
 }
 
 .weather-state {
-    color: #96a8cc;
+    color: var(--text-primary);
     font-weight: 300;
     padding-top: 12px;
     text-transform: capitalize;
@@ -380,7 +405,7 @@ main {
     font-size: 15px;
     letter-spacing: 1px;
     font-family: 'JetBrains Mono', monospace;
-    color: #445c8d;
+    color: var(--text-secondary);
 }
 
 .current-conditions {
@@ -391,9 +416,9 @@ main {
 }
 
 .condition {
-    background-color: #0d1741;
+    background-color: var(--bg-info);
     padding: 16px 20px;
-    border: 1px solid #2f4072;
+    border: 1px solid var(--bordor-primary);
     font-size: clamp(14px, 3vw, 18px);
     font-weight: 500;
     flex: 1;
@@ -405,7 +430,7 @@ main {
 .condition-text {
     font-size: clamp(11px, 3vw, 14px);
     text-transform: uppercase;
-    color: #5f6e9b;
+    color: var(--text-main);
     letter-spacing: 1.5px;
     padding-bottom: 8px;
 }
@@ -418,8 +443,8 @@ main {
 }
 
 .info {
-    background-color: #161c44;
-    border: 1px solid #2f4071;
+    background-color: var(--bg-info);
+    border: 1px solid var(--bordor-primary);
     flex: 1;
     padding: clamp(10px, 3vw, 24px) clamp(16px, 3vw, 28px);
     border-radius: clamp(12px, 3vw, 20px);
@@ -431,7 +456,7 @@ main {
 .info-text {
     text-transform: uppercase;
     font-size: clamp(12px, 1vw, 15px);
-    color: #697aad;
+    color: var(--text-secondary);
     margin-bottom: 8px;
     letter-spacing: 0.8px;
 }
@@ -447,11 +472,11 @@ main {
     border-radius: 24px;
     width: 100%;
     margin-bottom: clamp(16px, 5vw, 36px);
-    border: 1px solid rgba(60, 72, 138, 0.65);
+    border: 1px solid var(--bordor-primary);
 }
 
 .hourlyForcast > h3 {
-    color: #5a72a3;
+    color: var(--text-secondary);
     padding: clamp(4px, 1vw, 8px) 0;
     font-size: clamp(15px, 3vw, 17px);
     font-weight: 300;
@@ -477,10 +502,10 @@ main {
 }
 
 .hourly-scroll {
-    background-color: #161c44;
+    background-color: var(--bg-secondary);
     border-radius: 50%;
-    color: white;
-    border: 1px solid #2a3157;
+    color: var(--text-base);
+    border: 1px solid var(--bordor-primary);
     width: clamp(27px, 5vw, 35px);;
     height: clamp(27px, 5vw, 35px);;
     position: absolute;
@@ -492,7 +517,7 @@ main {
 }
 
 .hourly-scroll:hover {
-    background-color: #242c61;
+    background-color: var(--bg-selected);
 }
 
 .hourly-scroll.left {
@@ -504,9 +529,9 @@ main {
 }
 
 .hour-card {
-    color: rgb(252, 252, 252);
-    background-color: #161c38;
-    border: 1px solid #2a3157;
+    color: var(--text-base);
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--bordor-secondary);
     flex-shrink: 0;
     padding: clamp(12px, 3vw, 20px) clamp(4px, 3vw, 16px);
     width: clamp(85px, 15vw, 116px);
@@ -519,7 +544,7 @@ main {
 }
 
 .hour-card > .hourTime {
-    color: #516999;
+    color: var(--text-secondary);
     font-weight: 300;
     font-size: clamp(15px, 3vw, 18px);
 }
@@ -533,19 +558,19 @@ main {
 }
 
 .now-hour {
-    border: 1px solid #3b5d8f;
-    background-color: #1c2746;
+    border: 1px solid var(--bordor-selected);
+    background-color: var(--bg-selected);
 }
 
 
 .dailyForcast {
-    border: 1px solid rgba(60, 72, 138, 0.65);
+    border: 1px solid var(--bordor-primary);
     border-radius: 28px;
     width: 100%;
 }
 
 .dailyForcast > h3 {
-    color: #5a72a3;
+    color: var(--text-secondary);
     padding: clamp(8px, 3vw, 24px) clamp(18px, 4vw, 36px);
     padding-bottom: 12px;
     font-size: clamp(15px, 3vw, 17px);
@@ -557,7 +582,7 @@ main {
 
 .day-card {
     width: 100%;
-    border-bottom: 1px solid rgba(60, 72, 138, 0.65);
+    border-bottom: 1px solid var(--bordor-primary);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -575,20 +600,20 @@ main {
 }
 
 .weekDay {
-    color: #8da5c9;
+    color: var(--text-primary);
     font-size: clamp(14px, 2vw, 20px);
     font-weight: 400;
     width: clamp(50px, 5vw, 100px);
 }
 
 .weekDayWeather {
-    color: #4e6592;
+    color: var(--text-secondary);
     font-size: clamp(14px, 3vw, 21px);
     white-space: nowrap;
 }
 
 .dailyPrecip {
-    color: #5a72a3;
+    color: var(--text-secondary);
     font-size: clamp(15px, 2vw, 20px);
     width: clamp(30px, 3vw, 45px);
     text-align: end;
@@ -602,7 +627,7 @@ main {
     padding: 0 clamp(4px, 3vw, 50px);
     font-size: clamp(12px, 2vw, 17px);
     font-weight: 500;
-    color: #7d84a8;
+    color: var(--text-head);
 }
 
 .dailyTempBox span {
@@ -611,19 +636,19 @@ main {
 
 .dailyTempBox .tempBarBox {
     height: 5px;
-    background-color: #333333;
+    background-color: var(--highlight-bg);
     width: clamp(35px, 5vw, 65px);
     border-radius: 5px;
 }
 
 .dailyTempBox .tempBar {
     height: 100%;
-    background-color: #ffc83d;
+    background-color: var(--highlight-primary);
     border-radius: 5px;
 }
 
 .dailyTempBox .maxTemp {
-    color: #bec6ec;
+    color: var(--text-primary);
 }
 
 .last-day {
@@ -645,7 +670,7 @@ main {
 }
 
 .favorites > h3 {
-    color: #5a72a3;
+    color: var(--text-secondary);
     padding: 6px 0;
     font-size: 17px;
     font-weight: 300;
@@ -663,14 +688,14 @@ main {
 .favo-btn {
     background: transparent;
     border: none;
-    color: white;
+    color: var(--text-base);
     font-size: 22px;
     display: none;
 }
 
 .favorite-item {
-    background-color: #161c38;
-    border: 1px solid #293157;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--bordor-secondary);
     font-size: 15px;
     width: 100%;
     border-radius: 12px;
@@ -701,14 +726,14 @@ main {
 }
 
 .favorite-item .weatherState {
-    color: #7082b9;
+    color: var(--text-main);
     font-size: 14px;
 }
 
 .favorite-item .cityTemp {
     font-size: 18px;
     text-wrap: nowrap;
-    color: #b8ceee;
+    color: var(--text-primary);
     font-weight: 500;
     font-family: 'JetBrains Mono', monospace;
 }
@@ -731,13 +756,13 @@ main {
 }
 
 footer {
-    border-top: 1px solid #2f4071;
+    border-top: 1px solid var(--bordor-primary);
     padding-top: clamp(10px, 2vw, 16px);
 }
 
 footer > .updateTime {
     font-size: clamp(15px, 2vw, 18px);
-    color: #6679b3;
+    color: var(--text-main);
     font-weight: 400;
     letter-spacing: 1px;
 }
@@ -756,8 +781,8 @@ footer > .updateTime {
     height: 25px;
     width: 25px;
     top: 5px;
-    border-top-color: #fff;
-    border-right-color: #fff;
+    border-top-color: var(--text-base);
+    border-right-color: var(--text-base);
     border-radius: 50%;
     animation: searching 500ms ease infinite;
 }
@@ -782,8 +807,8 @@ footer > .updateTime {
     height: 40px;
     width: 40px;
     border-radius: 50%;
-    border-top-color: #313868;
-    border-right-color: #313868;
+    border-top-color: var(--bg-selected);
+    border-right-color: var(--bg-selected);
     animation: loading 600ms ease infinite;
 }
 
@@ -804,14 +829,14 @@ footer > .updateTime {
 }
 
 .app-error-text {
-    color: #161c44;
+    color: var(--bg-selected);
     font-size: clamp(18px, 3vw, 32px);
 }
 
 .tryAgain-btn {
     background: transparent;
     text-decoration: underline;
-    color: #2a3157;
+    color: var(--bordor-secondary);
     border: none;
     font-size: clamp(20px, 3vw, 24px);
     cursor: pointer;
@@ -852,7 +877,7 @@ footer > .updateTime {
     font-size: clamp(16px, 2vw, 20px);
     padding: 12px 16px;
     border-radius: 16px;
-    background: rgba(139, 146, 187, 0.5);
+    background: var(--bg-trans);
     backdrop-filter: blur(25px);
     z-index: 25;
     transition: all 500ms ease;
@@ -873,13 +898,13 @@ footer > .updateTime {
 }
 
 .settings {
-    background-color: #0b0f1e;
+    background-color: var(--bg-end);
     position: absolute;
     right: 0;
     top: 0;
     width: clamp(280px, 70vw, 380px);
     height: 100%;
-    border-left: 1px solid #2a3157;
+    border-left: 1px solid var(--bordor-primary);
 
     transform: translateX(100%);
     transition: transform 200ms ease;
@@ -894,19 +919,19 @@ footer > .updateTime {
     align-items: center;
     justify-content: space-between;
     padding: 24px;
-    border-bottom: 1px solid #2a3157;
+    border-bottom: 1px solid var(--bordor-primary);
 }
 
 .settings h3 {
-    color: #e8f0fe;
+    color: var(--text-base);
     font-size: 20px;
 }
 
 .settings .close-btn {
     background: transparent;
     border-radius: 12px;
-    border: 1px solid #263358;
-    color: #8f9dc9;
+    border: 1px solid var(--bordor-primary);
+    color: var(--text-main);
     padding: 4px;
     font-size: 16px;
     cursor: pointer;
@@ -919,7 +944,7 @@ footer > .updateTime {
 }
 
 .units h4 {
-    color: #6374a7;
+    color: var(--text-head);
     font-size: 16px;
     font-weight: 300;
     letter-spacing: 0.75px;
@@ -931,7 +956,7 @@ footer > .updateTime {
     flex-direction: column;
     gap: 12px;
     padding: 24px 0;
-    border-bottom: 1px solid #222c4d;
+    border-bottom: 1px solid var(--bordor-primary);
 }
 
 .setting-btns {
@@ -941,9 +966,9 @@ footer > .updateTime {
 
 .unit-btn {
     flex: 1;
-    background-color: #141b33;
-    border: 1px solid #222c4d;
-    color: #3a4774;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--bordor-secondary);
+    color: var(--text-secondary);
     padding: 8px;
     border-radius: 8px;
     cursor: pointer;
@@ -951,14 +976,14 @@ footer > .updateTime {
 
 .weather-unit h5 {
     font-weight: 300;
-    color: #a8b9eb;
+    color: var(--text-primary);
     font-size: 16px;
 }
 
 .selected {
-    color: #9eabd3;
-    border: 1px solid #47598f;
-    background-color: #28355a;
+    color: var(--text-selected);
+    border: 1px solid var(--bordor-selected);
+    background-color: var(--bg-selected);
 }
 
 .show {
@@ -985,21 +1010,21 @@ footer > .updateTime {
     }
 
     .fav-bg {
-        background-color: #181f4b;
+        background-color: var(--bg-start);
         position: absolute;
         left: 0;
         top: 0;
         height: 100%;
         width: clamp(200px, 55vw, 270px);
         z-index: 26;
-        border-right: 1px solid #3c4977;
+        border-right: 1px solid var(--bordor-primary);
     }
 
     .fav-close {
         background: transparent;
         border-radius: 12px;
-        border: 1px solid #4a5786;
-        color: #8f9dc9;
+        border: 1px solid var(--bordor-primary);
+        color: var(--text-main);
         padding: 4px;
         font-size: 16px;
         cursor: pointer;
