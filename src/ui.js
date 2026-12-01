@@ -6,6 +6,7 @@ import { formateTime, cleanHourTime, cleanDay, checkDefault, checkInFavorites, c
 import { WEATHER_ICONS, WEATHER_CODES, INSIGHTS } from "./constant.js";
 import { closeFavs, showSearch } from "./events.js";
 import { setConditions } from "./conditons.js";
+import { setTheme } from "./theme.js";
 
 export function render() {
     setConditions(state.weatherData.weatherCode, getTimezoneDateTime(state.location.timezone), state.weatherData.apparentTemp)
@@ -51,6 +52,7 @@ export function render() {
     }
     removeLoading();
     renderRecentSearches();
+    setTheme(state.conditions)
 }
 
 function getWeatherState(code) {
@@ -453,14 +455,13 @@ function setInsights() {
     const time = state.conditions.time;
     const temp = state.conditions.temp;
     const weather = state.conditions.weather;
-    console.log(time, temp, weather)
+
     const fullMatch = INSIGHTS.filter(insight => 
         insight.time === time &&
         insight.temp === temp &&
         insight.weather === weather);
 
     if (fullMatch.length !== 0) {
-        console.log(fullMatch)
         return fullMatch[getRandomIndex(fullMatch.length)].message;
     }
 
@@ -471,7 +472,6 @@ function setInsights() {
     );
 
     if (halfMatch.length !== 0) {
-        console.log(halfMatch)
         return halfMatch[getRandomIndex(halfMatch.length)].message;
     }
 
@@ -481,7 +481,6 @@ function setInsights() {
         insight.temp === undefined);
 
     if (minMatch.length !== 0) {
-        console.log(minMatch)
         return minMatch[getRandomIndex(minMatch.length)].message;
     }
 

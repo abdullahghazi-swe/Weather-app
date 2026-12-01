@@ -10,11 +10,11 @@ function checkTimeState(dayList, time) {
         return 'night';
     }
 
-    if (currentTime < new Date(todaySunrise.getTime() + 3 * 60 * 60 * 1000)) {
+    if (currentTime < new Date(todaySunrise.getTime() + 2 * 60 * 60 * 1000)) {
         return 'morning';
     }
 
-    if (currentTime < new Date(todaySunset.getTime() - 3 * 60 * 60 * 1000)) {
+    if (currentTime < new Date(todaySunset.getTime() - 2 * 60 * 60 * 1000)) {
         return 'noon';
     }
 

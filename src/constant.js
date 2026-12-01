@@ -118,3 +118,33 @@ export const INSIGHTS = [
   { weather: "snow", message: "Snowfall expected. Dress warmly and allow extra travel time." },
   { weather: "thunder", message: "Thunderstorms in the area. Stay indoors until they pass." }
 ];
+
+export const THEMES = {
+    day: {
+      clear: {
+        name: "clear day",
+        bgStart: '#c5e6e1',
+        bgEnd: '#75B1D9',
+      },
+      rain: {
+        name: "rain day",
+      },
+      fog: {
+        name: "fog day",
+      }
+    },
+    night: {
+      clear: {
+        name: "clear night",
+      },
+      rain: {
+        name: "rain night",
+      },
+      fog: {
+        name: "fog night",
+      }
+    },
+    sunset: {
+      name: "clear sunset",
+    }
+  }
