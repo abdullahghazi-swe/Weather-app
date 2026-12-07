@@ -128,23 +128,35 @@ export const THEMES = {
       },
       rain: {
         name: "rain day",
+        bgStart: '#32567a',
+        bgEnd: '#1f3757',
       },
       fog: {
         name: "fog day",
+        bgStart: '#f3fcff',
+        bgEnd: '#b5b5b6',
       }
     },
     night: {
       clear: {
         name: "clear night",
+        bgStart: '#181e4b',
+        bgEnd: '#0b0f1e',
       },
       rain: {
         name: "rain night",
+        bgStart: '#0e243b',
+        bgEnd: '#0a172e',
       },
       fog: {
         name: "fog night",
+        bgStart: '#4b4d66',
+        bgEnd: '#404355',
       }
     },
     sunset: {
       name: "clear sunset",
+      bgStart: '#d0eeec',
+      bgEnd: '#f3c063',
     }
   }

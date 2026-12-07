@@ -211,7 +211,7 @@ main {
 }
 
 .offline {
-    background-color: var(--bg-highlight);
+    background-color: var(--highlight-bg);
     border: 1px solid var(--highlight-primary);
     margin-top: 12px;
     width: 100%;
