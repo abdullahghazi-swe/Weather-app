@@ -152,6 +152,25 @@ export const THEMES = {
         name: "fog night",
         bgStart: '#4b4d66',
         bgEnd: '#404355',
+        bgSecondary: '#FFFFFF1A',
+        bgInfo: '#FFFFFF1A',
+        bgSelected: '#FFFFFF30',
+        bgTrans: 'rgba(0, 0, 0, 0.3)',
+
+        brPrimary: '#FFFFFF50',
+        brSelected: '#FFFFFF60',
+        brSecondary: '#FFFFFF40',
+
+        txtBase: '#e5e5e7',
+        txtSelected: '#ffffff',
+        txtHead: '#b1b1b4',
+        txtPrimary: '#c1c1c4',
+        txtMain: '#ababad',
+        txtSecondary: '#9e9ea0',
+
+        hiPrimary: '#e0b048',
+        hiSecondary: '#644d1b',
+        hiBg: 'rgb(29, 25, 25)',
       }
     },
     sunset: {

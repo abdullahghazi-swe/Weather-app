@@ -4,7 +4,7 @@
     --bg-gradient: linear-gradient(to right, var(--bg-start), var(--bg-end));
     --bg-secondary: #161c38;
     --bg-info: #0d1741;
-    --bg-trans: rgb(146, 172, 219, 0.2);
+    --bg-trans: rgba(146, 172, 219, 0.2);
     --bg-selected: #1c2746;
     
     --bordor-primary: rgba(60, 72, 138, 0.65);
@@ -20,7 +20,7 @@
     
     --highlight-primary: #e0b048;
     --highlight-secondary: #644d1b;
-    --highlight-bg: rgb(29, 25, 25, 0.7);
+    --highlight-bg: rgb(29, 25, 25);
 }
 
 * {

@@ -91,7 +91,7 @@ function createHourList(allHours, list) {
             hourWeather.textContent = weatherIcon.textContent;
             hourTemp.textContent = `${convertTemp(state.weatherData.temperature, state.units.temp)} ${state.units.temp === "celsius" ? "°C": "°F"}`;
             card.classList.add('now-hour');
-            hourLable.style.color = '#6e96be'
+            hourLable.style.color = 'var(--text-selected)';
         }
 
         card.append(hourLable, hourWeather, hourTemp)
