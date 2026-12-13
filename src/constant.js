@@ -125,16 +125,74 @@ export const THEMES = {
         name: "clear day",
         bgStart: '#c5e6e1',
         bgEnd: '#75B1D9',
+        bgSecondary: '#ddf4f0',
+        bgInfo: 'rgba(238, 252, 252, 0.72)',
+        bgSelected: '#e6faff',
+        bgTrans: 'rgba(117, 177, 217, 0.2)',
+
+        brPrimary: '#496579',
+        brSelected: '#14263b',
+        brSecondary: 'rgb(105, 126, 100)',
+
+        txtBase: '#0d2c44',
+        txtSelected: '#010d16',
+        txtHead: '#22578d',
+        txtPrimary: '#074069',
+        txtMain: '#153066',
+        txtSecondary: '#32567a',
+
+        hiPrimary: '#e0b048',
+        hiSecondary: '#644d1b',
+        hiBg: 'rgb(29, 25, 25)',
       },
       rain: {
         name: "rain day",
         bgStart: '#32567a',
         bgEnd: '#1f3757',
+        bgSecondary: '#1e3c63',
+        bgInfo: '#173650',
+        bgSelected: '#366288',
+        bgTrans: 'rgba(143, 161, 173, 0.2)',
+
+        brPrimary: '#507a91',
+        brSelected: '#6793ac',
+        brSecondary: '#43687e',
+
+        txtBase: '#ffffff',
+        txtSelected: '#aecfe2',
+        txtHead: '#94b3c2',
+        txtPrimary: '#9bb4c4',
+        txtMain: '#8db5ce',
+        txtSecondary: '#98b7ca',
+
+        hiPrimary: '#e0b048',
+        hiSecondary: '#644d1b',
+        hiBg: 'rgb(46, 34, 34)',
       },
       fog: {
         name: "fog day",
         bgStart: '#f3fcff',
         bgEnd: '#b5b5b6',
+        bgSecondary: '#ebeef1',
+        bgInfo: '#DADADA',
+        bgSelected: '#fff',
+        bgTrans: 'rgba(0, 0, 0, 0.15)',
+
+        brPrimary: '#797979',
+        brSelected: '#9b9b9b',
+        brSecondary: 'rgb(75, 75, 75)',
+
+        txtBase: '#000000',
+        txtSelected: '#494949',
+        txtHead: '#545c69',
+        txtPrimary: '#4b5c68',
+        txtMain: '#3e474e',
+        txtSecondary: '#555d66',
+
+        hiPrimary: '#e0b048',
+        hiSecondary: '#644d1b',
+        hiBg: 'rgb(29, 25, 25)',
+        
       }
     },
     night: {
@@ -142,11 +200,50 @@ export const THEMES = {
         name: "clear night",
         bgStart: '#181e4b',
         bgEnd: '#0b0f1e',
+        bgSecondary: '#161c38',
+        bgInfo: '#0d1741',
+        bgSelected: '#1c2746',
+        bgTrans: 'rgba(146, 172, 219, 0.2)',
+
+        brPrimary: 'rgba(60, 72, 138, 0.65)',
+        brSelected: '#355888',
+        brSecondary: '#2a3157',
+
+        txtBase: '#ffffff',
+        txtSelected: '#7eb3fc',
+        txtHead: '#797ea5',
+        txtPrimary: '#96a8cc',
+        txtMain: '#5f6e9b',
+        txtSecondary: '#516999',
+
+        hiPrimary: '#e0b048',
+        hiSecondary: '#644d1b',
+        hiBg: 'rgb(29, 25, 25)',
       },
       rain: {
         name: "rain night",
         bgStart: '#0e243b',
         bgEnd: '#0a172e',
+        bgSecondary: '#142b45',
+        bgInfo: '#0b2236',
+        bgSelected: '#193650',
+        bgTrans: 'rgba(143, 161, 173, 0.2)',
+
+        brPrimary: '#365370',
+        brSelected: '#4a768f',
+        brSecondary: '#2b4c6d',
+
+        txtBase: '#ffffff',
+        txtSelected: '#85acc2',
+        txtHead: '#7d8a92',
+        txtPrimary: '#9bb4c4',
+        txtMain: '#7899ad',
+        txtSecondary: '#6b8ea3',
+
+        hiPrimary: '#e0b048',
+        hiSecondary: '#644d1b',
+        hiBg: 'rgb(46, 34, 34)',
+
       },
       fog: {
         name: "fog night",
@@ -177,5 +274,24 @@ export const THEMES = {
       name: "clear sunset",
       bgStart: '#d0eeec',
       bgEnd: '#f3c063',
+      bgSecondary: 'rgba(255, 255, 255, 0.55)',
+      bgInfo: 'rgba(255, 255, 255, 0.65)',
+      bgSelected: 'rgba(255, 252, 245, 0.9)',
+      bgTrans: 'rgba(158, 151, 137, 0.3)',
+
+      brPrimary: '#406d8b',
+      brSelected: '#4d5c70',
+      brSecondary: '#8b866d',
+
+      txtBase: '#092d5c',
+      txtSelected: '#124472',
+      txtHead: '#24423D',
+      txtPrimary: '#0d3050',
+      txtMain: '#24423D',
+      txtSecondary: '#24423D',
+
+      hiPrimary: '#e0b048',
+      hiSecondary: '#644d1b',
+      hiBg: 'rgb(29, 25, 25)',
     }
   }

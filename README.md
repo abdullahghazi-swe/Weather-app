@@ -32,11 +32,16 @@ Weather app built in vanilla Javascript that show weather and forcast of any cit
 2. Open index.html in browser
 
 
-## Next
+## Future updates
 
-Dynamic theme
-Add proper logo
-Add real icons
+- Add proper logo
+- Add real icons
+- Better themes
+- Better Insights
+- More customaizbilty
+- Accurate Weather
+- More Details
+- Fix minor UI bugs
 
 ## Cache Rules 
 

@@ -231,6 +231,7 @@ main {
     padding: 2px 8px;
     border-radius: 8px;
     align-items: center;
+    cursor: pointer;
 }
 
 .star {
@@ -807,8 +808,8 @@ footer > .updateTime {
     height: 40px;
     width: 40px;
     border-radius: 50%;
-    border-top-color: var(--bg-selected);
-    border-right-color: var(--bg-selected);
+    border-top-color: #092d5c;
+    border-right-color: #092d5c;
     animation: loading 600ms ease infinite;
 }
 

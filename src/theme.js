@@ -16,8 +16,8 @@ export function setTheme(conditions) {
 
 function loadTheme(theme) {
 
-    document.documentElement.style.setProperty('--bg-start', theme.bgStart)
-    document.documentElement.style.setProperty('--bg-end', theme.bgEnd)
+    document.documentElement.style.setProperty('--bg-start', theme.bgStart || '#181e4b')
+    document.documentElement.style.setProperty('--bg-end', theme.bgEnd || '#0b0f1e')
     document.documentElement.style.setProperty('--bg-secondary', theme.bgSecondary || '#161c38')
     document.documentElement.style.setProperty('--bg-info', theme.bgInfo || '#0d1741')
     document.documentElement.style.setProperty('--bg-selected', theme.bgSelected || '#1c2746')
