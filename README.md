@@ -15,8 +15,10 @@ Weather app built in vanilla Javascript that show weather and forcast of any cit
 - Set Favorites
 - Save cache weather data to minimize API calls
 - Refresh expired weather 
+- Units and prefrences
 - Show stale weather on API failure
 - Show Condition based weather insights
+- Display Theme based on weather and time
 
 ## Tech Stack
 - HTML5
@@ -34,10 +36,10 @@ Weather app built in vanilla Javascript that show weather and forcast of any cit
 
 ## Future updates
 
-- Add proper logo
 - Add real icons
 - Better themes
 - Better Insights
+- Better Accessibility
 - More customaizbilty
 - Accurate Weather
 - More Details
