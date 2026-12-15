@@ -4,7 +4,7 @@ A modern, feature-rich weather application built with vanilla JavaScript. Search
 
 Sky Sphere combines a dynamic weather-based interface with intelligent caching, location management, and offline fallback support to provide a smooth and reliable weather experience.
 
-**[Live Demo →](https://skysphere.vercel.app)**
+**[Live Demo →](https://sky-sphere.netlify.app)**
 
 ![Light Theme Preview](static/preview-light.png)
 ![Dark Theme Preview](static/preview-dark.png)
