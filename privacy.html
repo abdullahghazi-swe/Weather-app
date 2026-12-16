@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | Sky Sphere</title>
+  <meta name="description" content="How Sky Sphere handles your location, device storage, analytics and feedback.">
+  <link rel="icon" href="static/favicon.ico" type="image/x-icon">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #4f46e5;
+      --border: #e2e8f0;
+      --card: #f8fafc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #a5b4fc;
+        --border: #334155;
+        --card: #1e293b;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    a { color: var(--accent); }
+    h1 { font-size: 2rem; margin-bottom: 0.25rem; }
+    h2 { font-size: 1.25rem; margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .meta { color: var(--muted); margin-top: 0; }
+    .summary { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; }
+    .summary ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
+    .table-wrap { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.95rem; }
+    th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <p><a href="/">&larr; Back to Sky Sphere</a></p>
+  <h1>Privacy Policy</h1>
+  <p class="meta">Last updated: December 16, 2026</p>
+
+  <div class="summary">
+    <strong>The short version</strong>
+    <ul>
+      <li>Sky Sphere has no accounts and no backend. We don't ask for your name or email.</li>
+      <li>Your favorites, default location, recent searches and cached weather are stored on your own device.</li>
+      <li>To show weather, your location (or a city you search for) is sent to weather and map services.</li>
+      <li>If you don't allow location access, we use your IP address to estimate your approximate location.</li>
+      <li>We use privacy-focused analytics that don't record what you search for or where you are.</li>
+    </ul>
+  </div>
+
+  <h2>1. Who we are</h2>
+  <p>Sky Sphere ("we", "the app") is a free weather web app available at <a href="https://sky-sphere.netlify.app/">https://sky-sphere.netlify.app/</a>, built and maintained by Abdullah Ghazi. For privacy questions, contact us at <a href="mailto:abdullahghazi578@gmail.com">abdullahghazi578@gmail.com</a>.</p>
+
+  <h2>2. How your location is used</h2>
+  <p><strong>Browser location (Geolocation API).</strong> If you allow it, your browser gives the app your approximate coordinates. We send them to Open-Meteo to get the weather and to Nominatim to find the name of your place. You can deny this permission, or change it later in your browser settings.</p>
+  <p><strong>IP-based location (fallback).</strong> If you deny location access or it isn't available, the app asks an IP geolocation service (HackMyIP) for your approximate location. This means your IP address is sent to that service from your browser. The result is approximate (usually city level) and may be inaccurate.</p>
+  <p><strong>Searching for a city.</strong> The text you type in the search box is sent to Open-Meteo to find matching places and, once you pick one, its coordinates are sent to get the weather.</p>
+  <p>We don't run a server that receives or stores your coordinates, search text or IP address for these features. These requests go directly from your browser to the services listed in section 6.</p>
+
+  <h2>3. Data stored on your device</h2>
+  <p>Sky Sphere uses your browser's local storage to work faster and offline. This data stays on your device and is not sent to us:</p>
+  <ul>
+    <li>Cached weather data (so it can be shown quickly or when you're offline)</li>
+    <li>Your favorite locations and default location</li>
+    <li>Your recent searches</li>
+    <li>Your settings and preferences, such as units</li>
+  </ul>
+  <p>You can remove all of it at any time by clearing the site's data in your browser settings.</p>
+
+  <h2>4. Analytics</h2>
+  <p>We use PostHog to understand how the app is used and to fix problems. Analytics data is stored on PostHog's servers in EU.</p>
+  <p><strong>What we measure:</strong> general usage events, such as whether location permission was granted or denied, which type of location source was used (browser, IP, default or search), whether a search succeeded, whether weather loaded from cache or failed, and which forecast view was opened. We also receive basic technical information such as browser type, device type and screen size.</p>
+  <p><strong>What we don't collect in analytics:</strong> your coordinates, the names of cities you search for or save, your favorites or default location, your IP address (we configure PostHog not to store it), or the content of your feedback. We don't use session recordings, and we don't create user profiles or ask you to sign in.</p>
+  <p>Analytics is set up not to use cookies or persistent identifiers, and we respect your browser's "Do Not Track" setting.</p>
+
+  <h2>5. Feedback</h2>
+  <p>The feedback button opens a Google Form. Submitting it is optional. Anything you enter in the form (including your email, if you choose to provide it) is collected by Google and visible to us. Please don't include sensitive personal information in your feedback. We use feedback only to improve the app and may delete it once it's no longer needed.</p>
+
+  <h2>6. Third-party services</h2>
+  <p>Sky Sphere relies on the following services. Each receives your data directly and has its own privacy policy.</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Service</th><th>Used for</th><th>Data it receives</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://open-meteo.com/en/privacy">Open-Meteo</a></td>
+          <td>Weather data and city search</td>
+          <td>Coordinates, search text, IP address (as part of any web request)</td>
+        </tr>
+        <tr>
+          <td><a href="https://osmfoundation.org/wiki/Privacy_Policy">Nominatim (OpenStreetMap)</a></td>
+          <td>Reverse geocoding (turning coordinates into a place name)</td>
+          <td>Coordinates, IP address</td>
+        </tr>
+        <tr>
+          <td>HackMyIP</td>
+          <td>Approximate location from your IP address (fallback)</td>
+          <td>IP address</td>
+        </tr>
+        <tr>
+          <td><a href="https://posthog.com/privacy">PostHog</a></td>
+          <td>Anonymous usage analytics</td>
+          <td>Usage events and basic device/browser information</td>
+        </tr>
+        <tr>
+          <td><a href="https://policies.google.com/privacy">Google Forms</a></td>
+          <td>Feedback form</td>
+          <td>Whatever you submit in the form</td>
+        </tr>
+        <tr>
+          <td><a href="https://www.netlify.com/privacy/">Netlify</a></td>
+          <td>Website hosting</td>
+          <td>Standard server logs, such as IP address and requested pages</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>We don't sell your data or use it for advertising.</p>
+
+  <h2>7. Your choices</h2>
+  <ul>
+    <li>Deny or revoke location permission in your browser and use search or your default location instead.</li>
+    <li>Clear your saved data (favorites, history, cache) by clearing site data in your browser.</li>
+    <li>Turn on "Do Not Track" in your browser or use a content blocker to opt out of analytics.</li>
+    <li>Contact us at the email above with any privacy question or request.</li>
+  </ul>
+
+  <h2>8. Children</h2>
+  <p>Sky Sphere is a general-audience weather app and isn't directed at children under 13. We don't knowingly collect personal information from children.</p>
+
+  <h2>9. Changes to this policy</h2>
+  <p>If we change how the app handles data, we'll update this page and the "Last updated" date above.</p>
+
+  <footer>
+    <p>&copy; 2026 Sky Sphere</p>
+  </footer>
+</main>
+</body>
+</html>

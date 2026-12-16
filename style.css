@@ -999,6 +999,8 @@ footer > .updateTime {
 }
 
 .extra {
+    display: flex;
+    gap: 12px;
     padding: 16px 24px;
     font-size: 17px;
 }

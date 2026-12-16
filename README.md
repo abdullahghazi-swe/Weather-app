@@ -71,7 +71,7 @@ git clone https://github.com/abdullahghazi-swe/Weather-app.git
 ---
 
 ## Deployment 
-Sky Sphere is deployed using Vercel.
+Sky Sphere is deployed using netlify.
 
 The application runs entirely on the client side and uses publicly accessible APIs, so no custom backend or API key configuration is required.
 
