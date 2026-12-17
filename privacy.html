@@ -41,6 +41,17 @@
     .summary { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; }
     .summary ul { margin: 0.5rem 0 0; padding-left: 1.25rem; }
     .table-wrap { overflow-x: auto; }
+    .icon {
+        width: 1em;
+        height: 1em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+        vertical-align: middle;
+    }
     table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 0.95rem; }
     th, td { text-align: left; padding: 0.6rem 0.75rem; border-bottom: 1px solid var(--border); vertical-align: top; }
     th { color: var(--muted); font-weight: 600; }
@@ -49,7 +60,11 @@
 </head>
 <body>
 <main>
-  <p><a href="/">&larr; Back to Sky Sphere</a></p>
+  <p><a href="/" style="text-decoration: none;">
+    <svg class="icon" aria-hidden="true">
+      <use href="assets/icons.svg#arrow-left"></use>
+    </svg>
+    Back to Sky Sphere</a></p>
   <h1>Privacy Policy</h1>
   <p class="meta">Last updated: December 16, 2026</p>
 

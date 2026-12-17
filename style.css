@@ -23,6 +23,20 @@
     --highlight-bg: rgb(29, 25, 25);
 }
 
+.icon {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.selected .icon { fill: currentColor; }
+
 * {
     padding: 0;
     margin: 0;
@@ -66,9 +80,10 @@ header .setting-btn {
     background: transparent;
     border-radius: 12px;
     border: 1px solid var(--bordor-primary);
-    padding: 6px;
+    padding: 6px 7px;
     font-size: 16px;
     cursor: pointer;
+    color: var(--text-base);
 }
 
 main {
@@ -170,10 +185,11 @@ main {
     border: 1px solid var(--bordor-primary);
     background: transparent;
     font-size: clamp(15px, 2vw, 18px);
-    padding: clamp(4px, 1vw, 6px);
+    padding: clamp(5px, 1vw, 8px);
     border-radius: 50%;
     cursor: pointer;
     display: none;
+    color: var(--text-base);
 }
 
 .search-results {
@@ -232,6 +248,12 @@ main {
     color: var(--highlight-primary);
     display: flex;
     justify-content: space-between;
+}
+
+.offline p {
+    display: flex;
+    align-items: center;
+    gap: 16px;
 }
 
 .retry {
@@ -528,6 +550,11 @@ main {
     align-items: center;
 }
 
+.hourly-scroll .icon {
+    width: 1.5em;
+    height: 1.5em;
+}
+
 .hourly-scroll:hover {
     background-color: var(--bg-selected);
 }
@@ -759,6 +786,8 @@ main {
     position: absolute;
     top: 5px;
     right: 5px;
+    color: var(--text-base);
+    cursor: pointer;
 }
 
 

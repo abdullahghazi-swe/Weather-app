@@ -6,8 +6,8 @@ Sky Sphere combines a dynamic weather-based interface with intelligent caching, 
 
 **[Live Demo →](https://sky-sphere.netlify.app)**
 
-![Light Theme Preview](static/preview-light.png)
-![Dark Theme Preview](static/preview-dark.png)
+![Light Theme Preview](assets/preview-light.png)
+![Dark Theme Preview](assets/preview-dark.png)
 
 ---
 

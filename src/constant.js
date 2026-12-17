@@ -135,7 +135,7 @@ export const THEMES = {
         brSecondary: 'rgb(105, 126, 100)',
 
         txtBase: '#0d2c44',
-        txtSelected: '#010d16',
+        txtSelected: '#021a2c',
         txtHead: '#22578d',
         txtPrimary: '#074069',
         txtMain: '#153066',

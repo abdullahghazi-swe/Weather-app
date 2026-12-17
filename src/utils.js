@@ -190,3 +190,18 @@ export function checkDay(dayList, time) {
     const isNight = time < todaySunrise || time >= todaySunset;
     return isNight ? 'night': 'day'; 
 }
+
+const SPRITE_URL = "assets/icons.svg";
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+export function createIcon(name, extraClass = "") {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("class", `icon ${extraClass}`.trim());
+  svg.setAttribute("aria-hidden", "true");
+
+  const use = document.createElementNS(SVG_NS, "use");
+  use.setAttribute("href", `${SPRITE_URL}#${name}`);
+
+  svg.appendChild(use);
+  return svg;
+}

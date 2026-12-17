@@ -2,7 +2,7 @@ import { locBox, time, city, country, weather, weatherIcon, temp, humidity, wind
 import { tempUnit, feelsUnit, windUnit, visibUnit, dewUnit, presUnit, precipUnit  } from "./dom.js";
 import { removeLoading } from "./loading.js";
 import { state } from "./state.js";
-import { formateTime, cleanHourTime, cleanDay, checkDefault, checkInFavorites, convertTemp, convertPrecip, convertPressure, convertWind, convertVisib, getTimezoneDateTime, checkDay, getRandomIndex } from "./utils.js";
+import { formateTime, cleanHourTime, cleanDay, checkDefault, checkInFavorites, convertTemp, convertPrecip, convertPressure, convertWind, convertVisib, getTimezoneDateTime, checkDay, getRandomIndex, createIcon } from "./utils.js";
 import { WEATHER_ICONS, WEATHER_CODES, INSIGHTS } from "./constant.js";
 import { closeFavs, showSearch } from "./events.js";
 import { setConditions } from "./conditons.js";
@@ -265,13 +265,12 @@ function resetUI() {
 
 function addSetDefault(currentCoords) {
     const isDefault = checkDefault(currentCoords);
+    star.replaceChildren(createIcon('map-pin'))
 
     if (isDefault) {
-        star.textContent = "★";
         defaultText.textContent = "Default Location";
         defaultBtn.classList.add('selected');
     } else {
-        star.textContent = "☆";
         defaultText.textContent = "Set as default";
         defaultBtn.classList.remove('selected');
     }
@@ -281,10 +280,11 @@ function showOffline() {
     update.textContent = `Offline · ${update.textContent}`;
 
     const offline = document.createElement('div')
-    offline.textContent = 'Offline — showing cached data';
+    const text = document.createElement('p')
+    text.append(createIcon('wifi-off'), 'Offline — showing cached data')
     offline.className = 'offline';
     retryBtn.classList.add('show')
-    offline.append(retryBtn);
+    offline.append(text, retryBtn);
     
 
     locBox.append(offline);
@@ -370,7 +370,7 @@ function createFavCard(city) {
 
     if (city.weather === null || city.weather.source === 'expiredCache') {
         const btn = document.createElement('button')
-        btn.textContent = '🔄';
+        btn.replaceChildren(createIcon('refresh-cw'));
 
         btn.classList.add('retry-btn');
         favBox.append(btn);
@@ -383,13 +383,11 @@ function createFavCard(city) {
 
 function addFavOption(coords) {
     const isFav = checkInFavorites(coords);
-    
+    favStar.replaceChildren(createIcon('star'));
     if (isFav) {
-        favStar.textContent = "★";
         favText.textContent = "Favorited";
         favBtn.classList.add('selected');
     } else {
-        favStar.textContent = "☆";
         favText.textContent = "Add to Favorites";
         favBtn.classList.remove('selected');
     }
