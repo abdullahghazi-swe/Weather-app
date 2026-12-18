@@ -20,7 +20,7 @@ export function render() {
     feels.textContent = convertTemp(state.weatherData.apparentTemp, state.units.temp);
     weather.textContent = getWeatherState(state.weatherData.weatherCode);
     precipProb.textContent = state.weatherData.precipProbability;
-    weatherIcon.textContent = getWeatherIcon(state.weatherData.weatherCode, getTimezoneDateTime(state.location.timezone))
+    weatherIcon.appendChild(getWeatherIcon(getIconName(state.weatherData.weatherCode, getTimezoneDateTime(state.location.timezone)), true));
     insightBox.textContent = setInsights();
 
     wind.textContent = convertWind(state.weatherData.windSpeed, state.units.wind);
@@ -79,7 +79,7 @@ function createHourList(allHours, list) {
         hourLable.textContent = cleanHourTime(hour.time);
         hourLable.className = 'hourTime';
         
-        hourWeather.textContent = getWeatherIcon(hour.weather, hour.time);
+        hourWeather.appendChild(getWeatherIcon(getIconName(hour.weather, hour.time)));
         hourWeather.className = 'hourWeather';
 
         hourTemp.textContent = `${convertTemp(hour.temp, state.units.temp)} ${state.units.temp === "celsius" ? "°C": "°F"}`;
@@ -87,8 +87,6 @@ function createHourList(allHours, list) {
 
         if (hour.time.slice(0, 13) === now.slice(0, 13)) {
             hourLable.textContent = "Now";
-            hourWeather.dataset.weather = state.weatherData.weatherCode;
-            hourWeather.textContent = weatherIcon.textContent;
             hourTemp.textContent = `${convertTemp(state.weatherData.temperature, state.units.temp)} ${state.units.temp === "celsius" ? "°C": "°F"}`;
             card.classList.add('now-hour');
             hourLable.style.color = 'var(--text-selected)';
@@ -128,9 +126,11 @@ function createDailyList(daily, list) {
 
         const weekDay = document.createElement('div')
         const weather = document.createElement('div')
+        const icon = document.createElement('div')
 
         weekDay.className = 'weekDay'
         weather.className = 'weekDayWeather'
+        icon.className = 'daily-icon'
 
         const precipBox = document.createElement('span')
         const tempBox = getDailyTempBox(day.tempMin, day.tempMax, highestTemp, lowestTemp)
@@ -139,9 +139,10 @@ function createDailyList(daily, list) {
         tempBox.className = 'dailyTempBox'
 
         weekDay.textContent = cleanDay(day.date, now)
-        weather.textContent = `${getWeatherIcon(day.weather)} ${getWeatherState(day.weather)}`;
         precipBox.textContent = `${day.precipitaion}%`;
 
+        icon.appendChild(getWeatherIcon(getIconName(day.weather)));
+        weather.append(icon, getWeatherState(day.weather));
         dayBox.append(weekDay, weather)
         weatherBox.append(tempBox, precipBox)
         
@@ -261,6 +262,7 @@ function resetUI() {
     rightScroll.classList.remove('show');
     leftScroll.classList.remove('show');
     retryBtn.classList.remove('show')
+    weatherIcon.innerHTML = '';
 }
 
 function addSetDefault(currentCoords) {
@@ -347,14 +349,16 @@ function createFavCard(city) {
 
     if (city.weather !== null) {
         const weatherIcon = document.createElement('div');
+        const iconBlock = document.createElement('div');
         const cityWeather = document.createElement('div');
 
         const weatherState = document.createElement('div');
         const temp = document.createElement('div');
 
         cityWeather.className = 'cityWeather';
+        iconBlock.className = 'iconBlock';
 
-        weatherIcon.textContent = favWeatherIcon(city.weather.timezone, city.weather.daily.sunset[0], city.weather.daily.sunrise[0], city.weather.current.weather_code);
+        weatherIcon.appendChild(getWeatherIcon(favWeatherIcon(city.weather.timezone, city.weather.daily.sunset[0], city.weather.daily.sunrise[0], city.weather.current.weather_code)));
         weatherIcon.className = 'weatherIcon';
 
         weatherState.textContent = getWeatherState(city.weather.current.weather_code);
@@ -365,7 +369,8 @@ function createFavCard(city) {
 
         cityWeather.append(weatherState, temp)
         cityBox.append(cityWeather);
-        favBox.append(weatherIcon);
+        iconBlock.append(weatherIcon)
+        favBox.append(iconBlock);
     }
 
     if (city.weather === null || city.weather.source === 'expiredCache') {
@@ -427,14 +432,22 @@ function showCountry(stateData, countryData) {
 }
 
 
-function getWeatherIcon(code, time=null) {
-    
+function getIconName(code, time=null) {
     if (time) {
-        const timeState = checkDay(state.dailyData, time)
-        return WEATHER_ICONS[timeState][code] ?? WEATHER_ICONS.general[code]
+        const timeState = checkDay(state.dailyData, time);
+        return WEATHER_ICONS[timeState][code] ?? WEATHER_ICONS.general[code];
     }
 
-    return WEATHER_ICONS.day[code] ?? WEATHER_ICONS.general[code]
+    return WEATHER_ICONS.day[code] ?? WEATHER_ICONS.general[code];
+}
+
+function getWeatherIcon(iconName, main=false) {
+    
+    const icon = document.createElement('img');
+    icon.className = 'w-icon';
+    icon.src = `./assets/weather/${main ? 'animated': 'static'}/${iconName}.svg`;
+    icon.alt = `${iconName} icon`;
+    return icon;
 }
 
 function favWeatherIcon(timezone, sunset, sunrise, code) {

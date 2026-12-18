@@ -18,7 +18,7 @@ function checkTimeState(dayList, time) {
         return 'noon';
     }
 
-    if (currentTime < new Date(todaySunset.getTime() + 1 * 60 * 60 * 1000)) {
+    if (currentTime < new Date(todaySunset.getTime() + 30 * 60 * 1000)) {
         return 'evening';
     }
 
