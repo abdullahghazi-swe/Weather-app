@@ -3,7 +3,7 @@ import { manageFavWeather, manageSelectedCity, loadFavorites, refresh, getWeathe
 import { getCities } from "./search.js";
 import { state } from "./state.js";
 import { setDefaultLocation, removeDefaultLocation, addToFavorites, removeFromFavorites } from "./storage.js";
-import { checkDefault, checkInFavorites, createIcon } from "./utils.js";
+import { checkDefault, checkInFavorites, createIcon, track } from "./utils.js";
 import { showSettings, hideSettings, changePrefs } from "./prefs.js";
 
 
@@ -146,6 +146,7 @@ export function initEventListeners() {
         
         if (!isDefault) {
             setDefaultLocation();
+            track("default_set");
             defaultText.textContent = "Default Location";
             defaultBtn.classList.add('selected')
         } else {
@@ -161,7 +162,7 @@ export function initEventListeners() {
         if (!isFav) {
             const added = addToFavorites();
             if (!added) return;
-            
+            track("favorite_added");
             favText.textContent = "Favorited";
             favBtn.classList.add('selected')
             loadFavorites();

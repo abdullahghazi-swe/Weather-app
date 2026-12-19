@@ -205,3 +205,12 @@ export function createIcon(name, extraClass = "") {
   svg.appendChild(use);
   return svg;
 }
+
+export function track(event, props = {}) {
+  
+  try {
+    window.posthog?.capture(event, { app: "skysphere", ...props });
+  } catch(er) {
+    console.error("Analytics failed", er)
+  }
+}

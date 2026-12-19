@@ -2,6 +2,7 @@ import { settings } from "./dom.js";
 import { loadFavorites } from "./fetch.js";
 import { state } from "./state.js";
 import { render } from "./ui.js";
+import { track } from "./utils.js";
 
 export function showSettings() {
     settings.classList.add('show');
@@ -41,7 +42,7 @@ export function savePrefs() {
 
 export function changePrefs(type, unit) {
     state.units[type] = unit;
-
+    track("prefs_changed");
     const selected = document.querySelector(`[data-type=${type}].selected`)
     selected?.classList.remove("selected");
     

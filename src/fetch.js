@@ -2,6 +2,7 @@ import { setState, state } from "./state.js";
 import { render, renderFavorites, renderSearchResults } from "./ui.js";
 import { saveWeather, getCache, getDefaultLocation, cacheDefLocWeather, getDefWeatherCache, saveRecentSearch, AGELIMIT } from "./storage.js";
 import { showLoading, showSearchError, showErrorPage, addToast } from "./loading.js";
+import { track } from "./utils.js";
 
 let controller;
 
@@ -146,7 +147,7 @@ async function getWeather(lat, long) {
     "&daily=precipitation_probability_mean,weather_code,temperature_2m_max,temperature_2m_min,sunset,sunrise&forecast_days=8&timezone=auto";
 
     const aqiUrl = `https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${long}&current=european_aqi,us_aqi`;
-    console.log(weatherUrl)
+
     try {
         const [weatherRes, aqiRes] = await Promise.all([
             fetch(weatherUrl),
@@ -165,6 +166,7 @@ async function getWeather(lat, long) {
 
     } catch (error) {
         console.error("Couldn't get weather!", error); // No need for toast
+        track('weather_api_error', {error: error})
         return;
     } 
 }
@@ -220,6 +222,7 @@ async function getlocationOnLoad() {
     const defaultLocation = getDefaultLocation();
 
     if (defaultLocation) {
+        track("location_resolved", {source: 'default'})
         defaultLocation.default = true;
         return defaultLocation;
     }
@@ -232,6 +235,7 @@ async function getlocationOnLoad() {
         const cityData = await response.json();
         
         if (cityData) {
+            track("location_resolved", {source: 'geolocation'})
             return {
                 name: cityData.address.city || location.address.village || location.address.town,
                 state: cityData.address.state,
@@ -252,6 +256,7 @@ async function getlocationOnLoad() {
         const cityData = await response.json();
 
         if (location) {
+            track("location_resolved", {source: 'ip'})
             return {
                 name: cityData.data.location.city,
                 state: cityData.data.location.region,

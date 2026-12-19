@@ -2,6 +2,7 @@ import { search } from "./dom.js";
 import { cityResults } from "./fetch.js";
 import { renderRecentSearches } from "./ui.js";
 import { showSearching } from "./loading.js";
+import { track } from "./utils.js";
 
 const searching = debounce((query) => cityResults(query))
 
@@ -12,7 +13,7 @@ export function getCities() {
     if (query === '') {
         renderRecentSearches();
     }
-
+    track("city_seached");
     searching(query);
 }
 

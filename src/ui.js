@@ -2,11 +2,13 @@ import { locBox, time, city, country, weather, weatherIcon, temp, humidity, wind
 import { tempUnit, feelsUnit, windUnit, visibUnit, dewUnit, presUnit, precipUnit  } from "./dom.js";
 import { removeLoading } from "./loading.js";
 import { state } from "./state.js";
-import { formateTime, cleanHourTime, cleanDay, checkDefault, checkInFavorites, convertTemp, convertPrecip, convertPressure, convertWind, convertVisib, getTimezoneDateTime, checkDay, getRandomIndex, createIcon } from "./utils.js";
+import { formateTime, cleanHourTime, cleanDay, checkDefault, checkInFavorites, convertTemp, convertPrecip, convertPressure, convertWind, convertVisib, getTimezoneDateTime, checkDay, getRandomIndex, createIcon, track } from "./utils.js";
 import { WEATHER_ICONS, WEATHER_CODES, INSIGHTS } from "./constant.js";
 import { closeFavs, showSearch } from "./events.js";
 import { setConditions } from "./conditons.js";
 import { setTheme } from "./theme.js";
+
+let renderAnalyticsTracked = false;
 
 export function render() {
     setConditions(state.weatherData.weatherCode, getTimezoneDateTime(state.location.timezone), state.weatherData.apparentTemp)
@@ -53,6 +55,11 @@ export function render() {
     removeLoading();
     renderRecentSearches();
     setTheme(state.conditions)
+    if (!renderAnalyticsTracked) {
+        renderAnalyticsTracked = true;
+        track("successfull_loaded")
+    }
+    
 }
 
 function getWeatherState(code) {
