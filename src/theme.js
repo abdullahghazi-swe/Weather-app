@@ -15,7 +15,7 @@ export function setTheme(conditions) {
 }
 
 function loadTheme(theme) {
-
+    document.querySelector('#meta[name="theme-color"]')?.setAttribute("content", theme.bgStart || '#FFF')
     document.documentElement.style.setProperty('--bg-start', theme.bgStart || '#181e4b')
     document.documentElement.style.setProperty('--bg-end', theme.bgEnd || '#0b0f1e')
     document.documentElement.style.setProperty('--bg-secondary', theme.bgSecondary || '#161c38')

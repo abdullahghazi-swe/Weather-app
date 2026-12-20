@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Sky Sphere - Weather &amp; Forecasts</title>
+  <meta name="description" content="What Sky Sphere is, what it can do, where its weather data comes from and how it handles your location.">
+  <link rel="canonical" href="https://sky-sphere.netlify.app/about.html">
+  <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+
+  <!-- Keep until launch, then delete (same as in index.html) -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --accent: #4f46e5;
+      --border: #e2e8f0;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --text: #e2e8f0;
+        --muted: #94a3b8;
+        --accent: #a5b4fc;
+        --border: #334155;
+      }
+    }
+    .icon {
+        width: 1em;
+        height: 1em;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex-shrink: 0;
+        vertical-align: middle;
+    }
+    
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.65;
+    }
+    main { max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    a { color: var(--accent);}
+    h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    h2 { font-size: 1.25rem; margin-top: 2.25rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+    .lead { font-size: 1.1rem; color: var(--muted); }
+    footer { margin-top: 3rem; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+<main>
+  <p>
+    <a href="/" style="text-decoration: none">
+        <svg class="icon" aria-hidden="true">
+            <use href="assets/icons.svg#arrow-left"></use>
+        </svg> 
+        Back to Sky Sphere
+    </a>
+</p>
+
+  <h1>About Sky Sphere</h1>
+  <p class="lead">Sky Sphere is a free weather app that shows live conditions, hourly forecasts and a 7-day forecast for cities around the world. It works in your browser, with no sign-up and no app to install.</p>
+
+  <h2>What you can do</h2>
+  <ul>
+    <li>See current weather: temperature, what it feels like, wind, UV index, air quality, visibility, humidity, pressure, precipitation and dew point.</li>
+    <li>Check the hourly forecast and the 7-day forecast.</li>
+    <li>Search for any city, with suggestions as you type, and revisit your recent searches.</li>
+    <li>Save favorite cities and choose a default location.</li>
+    <li>Read a short weather insight that matches the current conditions and time of day.</li>
+    <li>Choose your units: temperature, pressure, precipitation, wind speed and visibility.</li>
+    <li>Keep using the app when the connection drops: recent weather is saved on your device and shown as saved data if a fresh update can't be loaded.</li>
+    <li>Enjoy a look that changes with the weather and the time of day.</li>
+  </ul>
+
+  <h2>How your location is used</h2>
+  <p>Sky Sphere first asks your browser for your location. If you say no, it estimates an approximate location from your IP address instead, and you can always search for a city or use your default location. Your favorites, default location and recent searches stay on your own device. The details are in the <a href="/privacy.html">privacy policy</a>.</p>
+
+  <h2>Data and credits</h2>
+  <ul>
+    <li>Weather forecasts and city search: <a href="https://open-meteo.com/">Open-Meteo</a>.</li>
+    <li>Place names from coordinates: <a href="https://nominatim.org/">Nominatim</a> and OpenStreetMap contributors.</li>
+    <li>Weather icons: <a href="https://meteocons.com/">Meteocons</a> by Bas Milius (MIT license).</li>
+    <li>Interface icons: <a href="https://lucide.dev/">Lucide</a> (ISC license).</li>
+  </ul>
+
+  <h2>About the project</h2>
+  <p>Sky Sphere is built with plain HTML, CSS and JavaScript, with no frameworks and no backend. It was created by Abdullah Ghazi, and the source code is on <a href="https://github.com/abdullahghazi-swe/Weather-app">GitHub</a>. Found a bug or have an idea? Use the Feedback link in the app's settings.</p>
+
+  <footer>
+    <p><a href="/">Sky Sphere</a> &middot; <a href="/privacy.html">Privacy</a></p>
+    <p>&copy; 2026 Sky Sphere</p>
+  </footer>
+</main>
+</body>
+</html>

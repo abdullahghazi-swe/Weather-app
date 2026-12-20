@@ -3,15 +3,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Outfit:wght@100..900&display=swap" rel="stylesheet">
-    <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
-    <title>Sky Sphere — Weather, beautifully understood</title>
+    <link rel="preload" href="./assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sky Sphere">
+    <meta property="og:title" content="Sky Sphere — Weather & Forecasts">
+    <meta property="og:description" content="Live conditions, hourly and 7-day forecasts, favorites and offline support. No sign-up needed.">
+    <meta property="og:url" content="https://sky-sphere.netlify.app/">
+    <meta property="og:image" content="https://sky-sphere.netlify.app/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Sky Sphere weather app showing current conditions and a forecast">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sky Sphere — Weather & Forecasts">
+    <meta name="twitter:description" content="Live conditions, hourly and 7-day forecasts, favorites and offline support.">
+    <meta name="twitter:image" content="https://sky-sphere.netlify.app/assets/og-image.png">
+
+    <link rel="icon" href="./assets/favicon.ico" type="image/x-icon">
+    <link rel="apple-touch-icon" href="./assets/logo.png">
+    <title>Sky Sphere — Weather &amp; Forecasts</title>
+    <meta name="description" content="Sky Sphere is a free weather app with live conditions, hourly and 7-day forecasts, favorites and offline support. No sign-up needed.">
+    <link rel="canonical" href="https://sky-sphere.netlify.app/">
+    <meta name="theme-color" content="#fff" id="theme-color">
     <link rel="stylesheet" href="./style.css">
+
+    <script type="application/ld+json">
+        {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+            "@type": "WebSite",
+            "@id": "https://sky-sphere.netlify.app/#website",
+            "name": "Sky Sphere",
+            "url": "https://sky-sphere.netlify.app/"
+            },
+            {
+            "@type": "WebApplication",
+            "@id": "https://sky-sphere.netlify.app/#application",
+            "name": "Sky Sphere",
+            "url": "https://sky-sphere.netlify.app/",
+            "description": "A free weather app with live conditions, hourly and 7-day forecasts, favorites and offline support.",
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "Any",
+            "offers": {
+                "@type": "Offer",
+                "price": "0",
+                "priceCurrency": "USD"
+            }
+            }
+        ]
+        }
+    </script>
+
     <script>
         !function(t,e){var o,n,p,r;e.__SV||(window.posthog && window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}p||((p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",p.onerror=function(){p=null},(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r));var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],Object.defineProperty(u,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e}}),Object.defineProperty(u.people,"toString",{configurable:!0,enumerable:!0,writable:!0,value:function(){return u.toString(1)+".people (stub)"}}),o="af cf hf df pf mf init ev iv Vf Qf ov Dh tv lv Xf zf capture Ju getExtension nv rs Kf Yf calculateEventProperties pv gv register register_once register_for_session unregister unregister_for_session bv Uf yv getFeatureFlag getFeatureFlagPayload getFeatureFlagResult getAllFeatureFlags isFeatureEnabled reloadFeatureFlags updateFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys onActiveMatchingSurveysChanged renderSurvey displaySurvey cancelPendingSurvey canRenderSurvey canRenderSurveyAsync Wf Jf identify setPersonProperties unsetPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset wv shutdown setIdentity clearIdentity get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted markUserActivity captureException addExceptionStep captureLog startExceptionAutocapture stopExceptionAutocapture loadToolbar get_property getSessionProperty fv hv createPersonProfile setInternalOrTestUser vv xf kf opt_in_capturing opt_out_capturing Sf has_opted_in_capturing has_opted_out_capturing get_explicit_consent_status is_capturing clear_opt_in_out_capturing Sv av debug Lh xt getPageViewId captureTraceFeedback captureTraceMetric jf".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-        if (!location.hostname == "localhost") {
+        if (!["localhost", "127.0.0.1"].includes(location.hostname)) {
             posthog.init('phc_rUJMpL8GTgxCSWQrjR79NE8KReypkvukS3nwAsQahq62', {
                 api_host: 'https://eu.i.posthog.com',
                 defaults: '2026-08-30',
@@ -28,16 +77,16 @@
 </head>
 <body>
     <header>
-        <button class="favo-btn">
+        <button class="favo-btn" aria-label="Open favorites">
             <svg class="icon" aria-hidden="true">
                 <use href="assets/icons.svg#menu"></use>
             </svg>
         </button>
         <div class="logo">
-            <img src="assets/logo.png" alt="logo">
-            Sky Sphere
+            <img src="assets/logo.png" alt="">
+            <h1>Sky Sphere</h1>
         </div>
-        <button class="setting-btn">
+        <button class="setting-btn" aria-label="Open settings">
             <svg class="icon" aria-hidden="true">
                 <use href="assets/icons.svg#settings"></use>
             </svg>
@@ -49,8 +98,8 @@
                 <div class="time"></div>
                 <div class="search">
                     <div class="searchbar">
-                        <input class="searchField" type="search" placeholder="Search city...">
-                        <button class="btn show">
+                        <input class="searchField" type="search" placeholder="Search city..." aria-label="Search city" autocomplete="off">
+                        <button class="btn show" aria-label="Search">
                             <svg class="icon" aria-hidden="true">
                                 <use href="assets/icons.svg#search"></use>
                             </svg>
@@ -61,18 +110,18 @@
             </div>
             <div class="current-location">
                 <div class="area">
-                    <div class="city"></div>
+                    <h2 class="city"></h2>
                     <div class="country"></div>
                 </div>
                 <div class="city-controls">
-                    <span class="default-location">
+                    <button class="default-location">
                         <span class="star"></span>
                         <span class="default-text"></span>
-                    </span>
-                    <span class="addToFav">
+                    </button>
+                    <button class="addToFav">
                         <span class="fav-star"></span>
                         <span class="fav-text"></span>
-                    </span>
+                    </button>
                     <button class="retry">Retry</button>
                 </div>
             </div>
@@ -133,13 +182,13 @@
         <div class="forcast">
             <div class="hourlyForcast">
                 <h3>Hourly Forecast</h3>
-                <button class="hourly-scroll left">
+                <button class="hourly-scroll left" aria-label="Scroll hourly forecast left">
                     <svg class="icon" aria-hidden="true">
                         <use href="assets/icons.svg#chevron-left"></use>
                     </svg>
                 </button>
                 <div class="hour-list"></div>
-                <button class="hourly-scroll right">
+                <button class="hourly-scroll right" aria-label="Scroll hourly forecast right">
                     <svg class="icon" aria-hidden="true">
                         <use href="assets/icons.svg#chevron-right"></use>
                     </svg>
@@ -174,6 +223,13 @@
         </div>
         <footer>
             <div class="updateTime"></div>
+            <a href="./about.html">
+                <svg class="icon" aria-hidden="true">
+                    <use href="assets/icons.svg#info"></use>
+                </svg>
+                About
+            </a>
+            <noscript>Sky Sphere needs JavaScript to show live weather. Please enable it in your browser.</noscript>
         </footer>
     </main>
     
@@ -187,7 +243,7 @@
         <div class="settings">
             <div class="setting-head">
                 <h3>Preferences</h3>
-                <button class="close-btn">
+                <button class="close-btn" aria-label="Close settings">
                     <svg class="icon" aria-hidden="true">
                         <use href="assets/icons.svg#x"></use>
                     </svg>
@@ -234,13 +290,13 @@
                 </div>
             </div>
             <div class="extra">
-                <a class="feedback" href="https://docs.google.com/forms/d/e/1FAIpQLScgmrguiYPvi3kPJE41NPZ7JnKaP2LZmUHNz3h_mDBI8wzMcw/viewform?usp=dialog" target="_blank">
+                <a class="feedback" href="https://docs.google.com/forms/d/e/1FAIpQLScgmrguiYPvi3kPJE41NPZ7JnKaP2LZmUHNz3h_mDBI8wzMcw/viewform?usp=dialog" target="_blank" rel="noopener noreferrer">
                     <svg class="icon" aria-hidden="true">
                         <use href="assets/icons.svg#message-square-more"></use>
                     </svg>
                     Feedback
                 </a>
-                <a class="feedback" href="/privacy.html" target="_blank">
+                <a class="feedback" href="/privacy.html">
                     <svg class="icon" aria-hidden="true">
                         <use href="assets/icons.svg#shield"></use>
                     </svg>
